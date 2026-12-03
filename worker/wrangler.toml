@@ -1,0 +1,20 @@
+# PAX-Briefing — Cloudflare Worker (API, D1)
+# Einrichtung: GitHub → Actions → «Setup worker» (siehe README). Secrets nicht hier eintragen.
+name = "pax-api"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://pax.wicki.aero,https://bwicki.github.io,http://localhost:8080,http://127.0.0.1:8080"
+APP_VERSION = "0.1.0"
+APP_URL = "https://pax.wicki.aero"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pax"
+database_id = "00000000-0000-0000-0000-000000000000"   # trägt der Workflow «Setup worker» ein
+
+# Täglich 03:17 UTC: vertrauliche Angaben nach Ablauf der Frist löschen
+[triggers]
+crons = ["17 3 * * *"]
