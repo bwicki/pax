@@ -1,6 +1,6 @@
 # PAX-Briefing — Passagierseite für Ballonfahrten
 
-**App 0.1.0 · README Dok. 261203-01**
+**App 0.2.0 · README Dok. 261203-02**
 
 Ersetzt den bisherigen Infotext an die Passagiere durch einen persönlichen Link. Die Seite zeigt zuerst eine
 Warteseite, nach der Freigabe die Angaben zur Fahrt (eigener Treffpunkt, Start, Wetternotiz, Tracker-Links),
@@ -31,8 +31,9 @@ Ansichten: Start, `#film`, `#ablauf`, `#ausruestung`, `#angaben`, `#tracker`, `#
 * **Angaben:** Vorname, Name, Wohnort für den Beförderungsschein. Abgesetzt «Nur für deinen Piloten»: Gewicht und
   Stichworte zu Einschränkungen, nur mit Einwilligung. Diese Angaben lassen sich über den Link speichern und
   löschen, aber nie wieder auslesen.
-* **Film:** bis der gezeichnete Film vorliegt, läuft eine Bildfolge mit dem Sprechertext (optional vorgelesen).
-  Am Schluss erscheint «Ja, ich habe den Film gesehen». Wer den Film gemeinsam auf einem anderen Gerät geschaut
+* **Film:** zwölf gezeichnete, leicht bewegte Szenen (`js/scenes.js`) mit dem Sprechertext als Untertitel. Ton: eigene
+  Aufnahmen je Szene (`filmAudio` in `js/config.js`, Dateien `audio/de/00.m4a` bis `11.m4a`), sonst auf Wunsch die
+  Vorlesestimme des Geräts. Am Schluss erscheint «Ja, ich habe den Film gesehen». Wer den Film gemeinsam auf einem anderen Gerät geschaut
   hat, bestätigt auf seinem eigenen Link direkt. Der fertige Film wird in `js/config.js` unter `filmSrc` eingetragen.
 * **Nachfahrer** erhalten dieselbe Art Link, ohne Formular.
 
@@ -85,7 +86,7 @@ Angaben nicht mehr lesbar. Spätere Änderungen unter `worker/` deployt **Deploy
 
 ## Offen
 
-* Gezeichneter Briefing-Film (Drehbuch in `docs/`), Tonspuren DE/FR/EN
+* Tonaufnahmen zum Briefing-Film (Drehbuch in `docs/`), Tonspuren FR/EN
 * Übergabe aus ops: Fahrtdaten nach pax, Durchsicht und Freigabe über einen Knopf in ops, Namen in den Beförderungsschein
 * Freigabe der französischen und englischen Texte
 * Offline-Betrieb (PWA), Eintrag im Portal mit Aufrufzähler

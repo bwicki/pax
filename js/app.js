@@ -8,7 +8,7 @@
   const token = (qs.get('p') || '').trim();
   const demo = qs.get('demo') || (!CFG.apiBase && token ? 'fahrt' : '');
   const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* privat */ } } };
-  let lang = qs.get('lang') || store.get('pax.lang') || (navigator.language || 'de').slice(0, 2);
+  let lang = qs.get('lang') || store.get('pax.lang') || 'de';   // Vorgabe Deutsch, Umschalter in der Kopfzeile
   if (!I18N[lang]) lang = 'de';
   let data = null, loadError = '';
   const months = () => CFG.retentionMonths || 12;
@@ -139,12 +139,13 @@
   }
 
   /* ---------- Film: Bildfolge als Vorabfassung, später <video> ---------- */
-  let filmTimer = null;
-  const stopFilm = () => { clearTimeout(filmTimer); filmTimer = null; try { window.speechSynthesis?.cancel(); } catch { /* egal */ } };
+  let filmTimer = null, filmAudio = null;
+  const stopFilm = () => { clearTimeout(filmTimer); filmTimer = null; if (filmAudio) { filmAudio.onended = filmAudio.onerror = null; filmAudio.pause(); filmAudio = null; } try { window.speechSynthesis?.cancel(); } catch { /* egal */ } };
   function viewFilm() {
     const scenes = T('film'), me = data?.me;
     let i = 0, playing = false, finished = false, aloud = false;
-    const title = h('div', { class: 'hand' }), text = h('p'), fill = h('i'), count = h('div', { class: 'small' });
+    const title = h('div', { class: 'hand' }), text = h('p'), fill = h('i'), count = h('div', { class: 'small' }), pic = h('div', { class: 'pic' });
+    const audioBase = (CFG.filmAudio || {})[lang] || '';   // eigene Tonaufnahmen je Szene: <Ordner>/00.m4a …
     const seenBox = h('div');
     const confirmSeen = async () => {
       try {
@@ -173,6 +174,9 @@
     function show() {
       const [a, b] = scenes[i];
       title.textContent = a; text.textContent = b; count.textContent = `${i + 1} / ${scenes.length}`;
+      const draw = (window.PAX_SCENES || [])[i];
+      pic.innerHTML = draw ? draw(a) : HERO.replace('class="hero"', '');
+      pic.classList.toggle('run', playing);
       fill.style.width = `${((i + 1) / scenes.length) * 100}%`;
       btnPlay.textContent = finished && !playing ? t('again') : playing ? t('pause') : t('play');
       btnPrev.disabled = i === 0; btnNext.disabled = i === scenes.length - 1;
@@ -184,7 +188,12 @@
     function run() {
       stopFilm();
       const b = scenes[i][1];
-      if (aloud && window.speechSynthesis && window.SpeechSynthesisUtterance) {
+      if (audioBase) {
+        const a = new Audio(`${audioBase}${String(i).padStart(2, '0')}.${CFG.filmAudioExt || 'm4a'}`); filmAudio = a;
+        const fallback = () => { if (filmAudio === a) { filmAudio = null; filmTimer = setTimeout(advance, dur(b)); } };
+        a.onended = () => { if (filmAudio === a) { filmAudio = null; filmTimer = setTimeout(advance, 500); } };
+        a.onerror = fallback; a.play().catch(fallback);
+      } else if (aloud && window.speechSynthesis && window.SpeechSynthesisUtterance) {
         const u = new SpeechSynthesisUtterance(b); u.lang = lang === 'de' ? 'de-CH' : lang === 'fr' ? 'fr-CH' : 'en-GB'; u.rate = 1;
         let done = false; const go = () => { if (!done) { done = true; clearTimeout(filmTimer); if (playing) advance(); } };
         u.onend = go; u.onerror = go; filmTimer = setTimeout(go, dur(b) * 2.5);
@@ -196,9 +205,9 @@
     btnNext.onclick = () => { stopFilm(); advance(); };
     chk.onchange = () => { aloud = chk.checked; if (playing) run(); };
     show(); renderSeen();
-    return [backLink(), h('h1', {}, t('filmTitle')), h('div', { class: 'small' }, t('filmDraft')),
-      h('div', { class: 'stage' }, h('div', { html: HERO.replace('class="hero"', '') }), h('div', { class: 'bar' }, fill), h('div', { class: 'cap' }, count, title, text)),
-      h('div', { class: 'ctrl' }, btnPrev, btnPlay, btnNext), h('div', { class: 'check' }, chk, h('label', { for: 'f-aloud' }, t('readAloud'))), seenBox];
+    return [backLink(), h('h1', {}, t('filmTitle')),
+      h('div', { class: 'stage' }, pic, h('div', { class: 'bar' }, fill), h('div', { class: 'cap' }, count, title, text)),
+      h('div', { class: 'ctrl' }, btnPrev, btnPlay, btnNext), audioBase ? null : h('div', { class: 'check' }, chk, h('label', { for: 'f-aloud' }, t('readAloud'))), seenBox];
   }
 
   /* ---------- Rahmen ---------- */

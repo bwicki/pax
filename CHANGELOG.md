@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-03 · Film mit eigenen Bildern, Vorgabe Deutsch
+
+* **Briefing-Film:** jede der zwölf Szenen hat ein eigenes, leicht bewegtes Bild im Stil Papierschnitt mit Tuschelinien
+  (`js/scenes.js`); bisher stand überall dasselbe Bild.
+* **Ton:** eigene Aufnahmen je Szene möglich (`filmAudio`), die Szene wechselt am Ende der Aufnahme.
+* **Sprache:** Vorgabe ist Deutsch, unabhängig von der Browsersprache; FR und EN über den Umschalter.
+
 ## 0.1.0 — 2026-12-03 · Erste Fassung
 
 * Passagierseite mit persönlichem Link: Warteseite, Fahrtseite, Ablauf, Ausrüstung, Tracker-Links, Datenschutz; DE/FR/EN.
