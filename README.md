@@ -1,6 +1,6 @@
 # PAX-Briefing — Passagierseite für Ballonfahrten
 
-**App 0.3.0 · README Dok. 261204-01**
+**App 0.3.1 · README Dok. 261204-02**
 
 Ersetzt den bisherigen Infotext an die Passagiere durch einen persönlichen Link. Die Seite zeigt zuerst eine
 Warteseite, nach der Freigabe die Angaben zur Fahrt (eigener Treffpunkt, Start, Wetternotiz, Tracker-Links),

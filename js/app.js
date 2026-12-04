@@ -144,7 +144,7 @@
   // Illustrationen (img/film/…); fehlt eine Datei, bleibt die gezeichnete Szene bzw. die Seite ohne Bild.
   const picMissing = new Set();
   const picSrc = (name) => { if (!name) return ''; const src = `${CFG.picBase || 'img/film/'}${name}.${CFG.picExt || 'jpg'}`; return picMissing.has(src) ? '' : src; };
-  const SVG_FOR = [0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11];   // gezeichnete Ersatzszene je Filmbild (js/scenes.js hat zwölf)
+  const SVG_FOR = [0, 1, 2, 3, 4, 4, 5, 7, 6, 8, 9, 10, 11];   // gezeichnete Ersatzszene je Filmbild (js/scenes.js hat zwölf)
   function figure(name, alt) {
     const src = picSrc(name); if (!src) return null;
     const fig = h('div', { class: 'figure' }), img = h('img', { src, alt, loading: 'lazy', decoding: 'async' });

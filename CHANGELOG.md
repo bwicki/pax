@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 — 2026-12-04 · Reihenfolge
+
+* **Briefing-Film:** «Im Korb bleiben» steht neu hinter «Landeposition».
+
 ## 0.3.0 — 2026-12-04 · Illustrationen, dreizehn Szenen, Texte nachgeführt
 
 * **Briefing-Film:** je Szene eine Illustration aus `img/film/` (Namen in `filmPics`), beim Abspielen sanft herangezoomt.
