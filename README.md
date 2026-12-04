@@ -1,6 +1,6 @@
 # PAX-Briefing — Passagierseite für Ballonfahrten
 
-**App 0.3.1 · README Dok. 261204-04**
+**App 0.3.1 · README Dok. 261204-05**
 
 Ersetzt den bisherigen Infotext an die Passagiere durch einen persönlichen Link. Die Seite zeigt zuerst eine
 Warteseite, nach der Freigabe die Angaben zur Fahrt (eigener Treffpunkt, Start, Wetternotiz, Tracker-Links),
@@ -65,7 +65,7 @@ Angaben stehen in einem abgesetzten Feld. Meldungen bleiben unten stehen und sin
 
 1. GitHub → Repository `pax` → Settings → Secrets and variables → Actions → fünf Secrets anlegen:
    `CLOUDFLARE_API_TOKEN` und `CLOUDFLARE_ACCOUNT_ID` (dieselben wie bei ops), `SESSION_SECRET` und `ENC_KEY`
-   (je eine Zufallszeichenkette, mindestens 32 Zeichen), `ADMIN_PASSWORD` (mindestens 12 Zeichen).
+   (je eine Zufallszeichenkette, mindestens 32 Zeichen), `ADMIN_PASSWORD` (mindestens 6 Zeichen; Schutz vor Durchprobieren: Sperre nach fünf Fehlversuchen).
 2. GitHub → Actions → **Setup worker** → Run workflow.
 3. Nach 1–2 Minuten `https://pax.wicki.aero/admin.html` öffnen und anmelden.
 

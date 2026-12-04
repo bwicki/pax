@@ -7,7 +7,7 @@
 #   SESSION_SECRET         beliebige lange Zufallszeichenkette (≥ 32 Zeichen)
 #   ENC_KEY                beliebige lange Zufallszeichenkette (≥ 32 Zeichen) — sicher aufbewahren,
 #                          ohne sie sind die vertraulichen Angaben der Passagiere nicht mehr lesbar
-#   ADMIN_PASSWORD         Kennwort für die Verwaltung (≥ 12 Zeichen)
+#   ADMIN_PASSWORD         Kennwort für die Verwaltung (≥ 6 Zeichen)
 #
 # Was passiert: D1-Datenbank «pax» (ID in wrangler.toml), Schema, Deploy, Worker-Secrets,
 # Gesundheitsprüfung, workers.dev-Adresse in js/config.js, Commit der geänderten Dateien.
@@ -54,7 +54,7 @@ jobs:
           [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::Secret CLOUDFLARE_ACCOUNT_ID fehlt"; ok=0; }
           [ "${#SESSION_SECRET}" -ge 32 ] || { echo "::error::Secret SESSION_SECRET fehlt oder ist kürzer als 32 Zeichen"; ok=0; }
           [ "${#ENC_KEY}" -ge 32 ]        || { echo "::error::Secret ENC_KEY fehlt oder ist kürzer als 32 Zeichen"; ok=0; }
-          [ "${#ADMIN_PASSWORD}" -ge 12 ] || { echo "::error::Secret ADMIN_PASSWORD fehlt oder ist kürzer als 12 Zeichen"; ok=0; }
+          [ "${#ADMIN_PASSWORD}" -ge 6 ] || { echo "::error::Secret ADMIN_PASSWORD fehlt oder ist kürzer als 6 Zeichen"; ok=0; }
           [ "$ok" = 1 ]
       - name: wrangler installieren
         run: npm install --no-audit --no-fund
