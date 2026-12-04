@@ -3,8 +3,7 @@
 ## 0.3.1 — 2026-12-04 · Reihenfolge
 
 * **Briefing-Film:** «Im Korb bleiben» steht neu hinter «Landeposition».
-* **Bilder (ohne Codeänderung, 04.12.2026):** zehn Illustrationen in `img/film/` (1600×900); Kleidung, Rauchen, Haltegriffe
-  und Gepäck folgen und zeigen bis dahin die gezeichnete Ersatzszene.
+* **Bilder (ohne Codeänderung, 04.12.2026):** alle vierzehn Illustrationen in `img/film/` (1600×900).
 
 ## 0.3.0 — 2026-12-04 · Illustrationen, dreizehn Szenen, Texte nachgeführt
 
