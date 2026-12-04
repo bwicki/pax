@@ -94,10 +94,10 @@
   }
 
   function viewFlow() {
-    return [backLink(), h('h1', {}, t('flowTitle')), h('div', { class: 'card' }, h('ol', { class: 'steps' }, T('flow').map(([a, b], i) => h('li', {}, h('div', { class: 'n' }, i + 1), h('div', {}, h('b', {}, a), b)))))];
+    return [backLink(), h('h1', {}, t('flowTitle')), figure(CFG.flowPic, t('flowTitle')), h('div', { class: 'card' }, h('ol', { class: 'steps' }, T('flow').map(([a, b], i) => h('li', {}, h('div', { class: 'n' }, i + 1), h('div', {}, h('b', {}, a), b)))))];
   }
   function viewGear() {
-    return [backLink(), h('h1', {}, t('gearTitle')), h('div', { class: 'card' }, h('ul', { class: 'plain' }, T('gear').map((x) => h('li', {}, x)))), h('div', { class: 'card' }, h('h2', { class: 'kicker' }, t('packTitle')), h('ul', { class: 'plain' }, T('pack').map((x) => h('li', {}, x))))];
+    return [backLink(), h('h1', {}, t('gearTitle')), figure(CFG.gearPic, t('gearTitle')), h('div', { class: 'card' }, h('ul', { class: 'plain' }, T('gear').map((x) => h('li', {}, x)))), h('div', { class: 'card' }, h('h2', { class: 'kicker' }, t('packTitle')), h('ul', { class: 'plain' }, T('pack').map((x) => h('li', {}, x))))];
   }
   function viewTrack() {
     const lines = String(data?.flight?.trackers || '').split('\n').map((l) => l.split('|').map((s) => s.trim())).filter((p) => safeUrl(p[1] || p[0]));
@@ -141,6 +141,16 @@
   /* ---------- Film: Bildfolge als Vorabfassung, später <video> ---------- */
   let filmTimer = null, filmAudio = null;
   const stopFilm = () => { clearTimeout(filmTimer); filmTimer = null; if (filmAudio) { filmAudio.onended = filmAudio.onerror = null; filmAudio.pause(); filmAudio = null; } try { window.speechSynthesis?.cancel(); } catch { /* egal */ } };
+  // Illustrationen (img/film/…); fehlt eine Datei, bleibt die gezeichnete Szene bzw. die Seite ohne Bild.
+  const picMissing = new Set();
+  const picSrc = (name) => { if (!name) return ''; const src = `${CFG.picBase || 'img/film/'}${name}.${CFG.picExt || 'jpg'}`; return picMissing.has(src) ? '' : src; };
+  const SVG_FOR = [0, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10, 11];   // gezeichnete Ersatzszene je Filmbild (js/scenes.js hat zwölf)
+  function figure(name, alt) {
+    const src = picSrc(name); if (!src) return null;
+    const fig = h('div', { class: 'figure' }), img = h('img', { src, alt, loading: 'lazy', decoding: 'async' });
+    img.onerror = () => { picMissing.add(src); fig.remove(); };
+    fig.append(img); return fig;
+  }
   function viewFilm() {
     const scenes = T('film'), me = data?.me;
     let i = 0, playing = false, finished = false, aloud = false;
@@ -174,8 +184,10 @@
     function show() {
       const [a, b] = scenes[i];
       title.textContent = a; text.textContent = b; count.textContent = `${i + 1} / ${scenes.length}`;
-      const draw = (window.PAX_SCENES || [])[i];
-      pic.innerHTML = draw ? draw(a) : HERO.replace('class="hero"', '');
+      const drawn = () => { const draw = (window.PAX_SCENES || [])[SVG_FOR[i] ?? i]; pic.innerHTML = draw ? draw(a) : HERO.replace('class="hero"', ''); };
+      const src = picSrc((CFG.filmPics || [])[i]);
+      if (src) { const at = i, img = h('img', { src, alt: a, decoding: 'async' }); img.onerror = () => { picMissing.add(src); if (at === i) drawn(); }; pic.replaceChildren(img); const nxt = picSrc((CFG.filmPics || [])[i + 1]); if (nxt) new Image().src = nxt; }
+      else drawn();
       pic.classList.toggle('run', playing);
       fill.style.width = `${((i + 1) / scenes.length) * 100}%`;
       btnPlay.textContent = finished && !playing ? t('again') : playing ? t('pause') : t('play');

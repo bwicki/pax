@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04 · Illustrationen, dreizehn Szenen, Texte nachgeführt
+
+* **Briefing-Film:** je Szene eine Illustration aus `img/film/` (Namen in `filmPics`), beim Abspielen sanft herangezoomt.
+  Solange eine Bilddatei fehlt, erscheint die bisherige gezeichnete Szene.
+* **Neue Szene «Nur für den Piloten»** (Brenner, Leinen, Ventile, Gasflaschen); «Haltegriffe» nennt neu auch die Brennerstützen.
+  Der Film hat damit dreizehn Szenen; eigene Tonaufnahmen heissen `00` bis `12`.
+* **Texte (DE/FR/EN):** Mithelfen beim Füllen am Startplatz, Kamera am Riemen um den Hals, «Im Korb bleiben, bis der Pilot
+  es sagt», Schluss mit «Guet Land».
+* **Infoseiten:** «So läuft eine Ballonfahrt ab» und «Anziehen und mitnehmen» zeigen oben eine Illustration (`flowPic`, `gearPic`).
+
 ## 0.2.0 — 2026-12-03 · Film mit eigenen Bildern, Vorgabe Deutsch
 
 * **Briefing-Film:** jede der zwölf Szenen hat ein eigenes, leicht bewegtes Bild im Stil Papierschnitt mit Tuschelinien

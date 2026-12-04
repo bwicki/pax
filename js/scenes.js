@@ -1,4 +1,5 @@
-/* PAX-Briefing — die zwölf Bilder des Briefing-Films (Papierschnitt mit Tuschelinien).
+/* PAX-Briefing — die zwölf gezeichneten Ersatzbilder des Briefing-Films (Papierschnitt mit Tuschelinien);
+ * sie erscheinen nur, solange die Illustration einer Szene in img/film/ fehlt (Zuordnung: SVG_FOR in js/app.js).
  * Jede Szene ist ein SVG 390×220; die Bewegung kommt aus css/app.css (Klassen a-*).
  * window.PAX_SCENES[i](titel) liefert den SVG-Text. Reihenfolge wie film[] in js/i18n.js.
  */
