@@ -13,7 +13,7 @@ APP_URL = "https://pax.wicki.aero"
 [[d1_databases]]
 binding = "DB"
 database_name = "pax"
-database_id = "00000000-0000-0000-0000-000000000000"   # trägt der Workflow «Setup worker» ein
+database_id = "b094956b-b546-46bb-a381-bde0ce88caa4"   # trägt der Workflow «Setup worker» ein
 
 # Täglich 03:17 UTC: vertrauliche Angaben nach Ablauf der Frist löschen
 [triggers]

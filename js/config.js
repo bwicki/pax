@@ -3,7 +3,7 @@
  * Der Workflow «Setup worker» trägt die Adresse hier ein.
  */
 window.PAX_CONFIG = {
-  apiBase: '',
+  apiBase: 'https://pax-api.balthasar.workers.dev',
   version: '0.3.1',
   retentionMonths: 12,
   filmSrc: '',   // optional: Pfad zu einer Filmdatei (mp4); leer = Bildfolge
